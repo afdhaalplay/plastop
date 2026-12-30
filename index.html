@@ -115,7 +115,7 @@ footer{padding:10px 24px;line-height:1.35}
 <div class="bar"><span id="category"></span><button id="bookmark" class="icon" data-i="star" aria-label="Save favourite"></button></div>
 <h2 id="title"></h2>
 <div class="toolbar"><div class="switch"><button id="builder">Quick fill</button><button id="original">Full template</button></div><button id="jump" class="plain">View note ↓</button></div><div class="tools">
-<button class="primary" data-i="copy" id="copy">Copy note</button><button data-i="edit" id="edit">Edit</button>
+<button class="primary" data-i="copy" id="copy">Copy note</button><button class="primary" id="sendNote" data-i="transfer">Send to QuickClip</button><button data-i="edit" id="edit">Edit</button>
 <button id="reset" class="plain" hidden>Reset</button>
 <label title="Add the blank patient header and sign-off"><input type="checkbox" id="full">Header &amp; sign-off</label>
 </div></div>
@@ -262,6 +262,7 @@ const dirty=()=>selectedCount()||custom!==null||templateDraft!==current.body;
 const isForm=()=>mode==='builder';
 const autoNote=()=>noteText(current,answers,extra);
 const quickText=()=>custom??autoNote().text;
+const transferText=()=>isForm()?quickText():assembled(templateDraft);
 function clearDraft(){answers={};extra={};custom=null;templateDraft=current.body;editing=false;$('full').checked=false}
 function choose(n){
  if(n!==current&&dirty()&&!confirm('Discard this draft and open '+n.title+'?'))return;
@@ -372,6 +373,14 @@ $('copy').onclick=()=>{
  const value=isForm()?quickText():assembled(templateDraft);
  if(isForm()&&custom===null&&autoNote().missing.length&&!confirm('No entries for '+autoNote().missing.join(', ')+'. Copy only the selected details as a draft?'))return;
  copy(value)
+};
+$('sendNote').onclick=()=>{
+ const value=transferText();
+ if(isForm()&&custom===null&&autoNote().missing.length&&!confirm('No entries for '+autoNote().missing.join(', ')+'. Send only the selected details as a draft?'))return;
+ if(!value.trim()){toast('Nothing to send');return}
+ panel(true);wipe();$('payload').value=value;
+ if(!$('quick').open)$('quick').showModal();
+ $('send').click();
 };
 render();list();
 async function copy(t){
