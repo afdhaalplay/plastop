@@ -16,7 +16,15 @@ header .bar{height:78px}.logo{display:grid;place-items:center;background:#006b63
 .brand strong{font-size:23px;letter-spacing:-1px;line-height:1.1}.brand small{display:block;font-size:12px;line-height:1.4}
 small,.muted{color:var(--muted)}.plain,.icon{background:none;border:1px solid transparent;padding:9px;color:var(--muted)}
 #clip{color:var(--teal);background:var(--wash);border-color:transparent}
-main{display:grid;grid-template-columns:minmax(320px,32%) 1fr;gap:22px;padding:24px 0;height:calc(100dvh - 78px);min-height:520px}
+#transferHome{display:grid;grid-template-columns:1fr 78px 1fr;align-items:stretch;gap:0;margin-top:18px}
+.transfer-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px 24px;min-height:188px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 3px 6px #183e4604}
+.transfer-icon{width:48px;height:48px;border-radius:14px;background:var(--wash);color:var(--teal);display:grid;place-items:center;font-size:28px;font-weight:700;line-height:1}
+.transfer-card h2{font-size:21px;letter-spacing:.2px;text-transform:uppercase;margin:9px 0 4px}
+.transfer-card p{color:var(--muted);max-width:480px;line-height:1.45;margin:0 0 14px}
+.transfer-action{width:min(100%,330px);margin-top:auto}
+.transfer-or{display:grid;place-items:center;color:var(--teal);font-weight:700;font-size:13px}
+body.detail #transferHome{display:none}body.detail main{height:calc(100dvh - 78px)}
+main{display:grid;grid-template-columns:minmax(320px,32%) 1fr;gap:22px;padding:24px 0;height:calc(100dvh - 300px);min-height:480px}
 aside,article,dialog{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 6px #183e4604;min-width:0;overflow:hidden;display:flex;flex-direction:column}
 aside>div:first-child{padding:21px 19px 14px;border-bottom:1px solid var(--line)}
 h1,h2,p,h3{margin:0}h1{font-size:21px;letter-spacing:-.6px}h2{font-size:clamp(22px,2.1vw,30px);line-height:1.2;letter-spacing:-.85px;text-wrap:balance}
@@ -47,7 +55,7 @@ dialog p{margin:14px 0;color:var(--muted);font-size:14px}dialog textarea{resize:
 @media(max-width:950px){#head{padding:16px 20px}#reading,#editor{padding:5px 20px 20px}.tools label{margin-left:0}main{gap:12px;grid-template-columns:295px 1fr}footer{padding:12px 18px}}
 @media(max-width:740px){
 header .bar{height:65px}.wrap{width:100%}header .wrap{padding:0 14px}.logo{height:36px;width:34px}.brand strong{font-size:20px}.brand small{font-size:11px}.brand{gap:7px}header .flex{gap:2px}#clip{padding:8px 10px}
-main{display:flex;height:calc(100dvh - 66px);min-height:325px;padding:0}aside,article{width:100%;border:0;border-radius:0}article,body.detail aside{display:none}body.detail article{display:flex}#back{display:flex;padding:5px 0;color:var(--teal)}#category{margin-top:7px;display:block;font-size:12px}#head{padding:10px 16px 14px}#title{margin:6px 0 0;font-size:22px}.tools{margin-top:14px;gap:7px}.tools button{padding:9px 11px}.tools label{font-size:12px}#reading,#editor{padding:0 17px 20px;font-size:16px}footer{font-size:12px}.item{font-size:16px;padding:15px 12px}input,textarea,select{font-size:16px}aside>div:first-child{padding:16px}dialog{padding:19px}#toast{width:88%}}
+main{display:flex;height:calc(100dvh - 300px);min-height:325px;padding:0}#transferHome{grid-template-columns:1fr;gap:10px;margin-top:12px}.transfer-or{height:25px}.transfer-card{min-height:0;padding:17px 16px}.transfer-card h2{font-size:20px}.transfer-card p{font-size:13px}.transfer-action{width:100%}body.detail main{height:calc(100dvh - 66px)}aside,article{width:100%;border:0;border-radius:0}article,body.detail aside{display:none}body.detail article{display:flex}#back{display:flex;padding:5px 0;color:var(--teal)}#category{margin-top:7px;display:block;font-size:12px}#head{padding:10px 16px 14px}#title{margin:6px 0 0;font-size:22px}.tools{margin-top:14px;gap:7px}.tools button{padding:9px 11px}.tools label{font-size:12px}#reading,#editor{padding:0 17px 20px;font-size:16px}footer{font-size:12px}.item{font-size:16px;padding:15px 12px}input,textarea,select{font-size:16px}aside>div:first-child{padding:16px}dialog{padding:19px}#toast{width:88%}}
 @media(max-height:560px){main{height:auto;min-height:0}#list,#reading{overflow:visible}#editor{min-height:350px}}
  
 .name{display:flex;align-items:center;gap:8px}
@@ -105,6 +113,11 @@ footer{padding:10px 24px;line-height:1.35}
 <body>
 <header><div class="wrap bar"><div class="brand"><div class="logo" data-i="logo"></div><div><div class="name"><strong>Plastop</strong><span class="hospital">NHSL</span></div><small>Plastic Operative</small></div></div>
 <div class="flex"><button id="clip" data-i="transfer">QuickClip</button><button class="icon" id="info" aria-label="Help and privacy" data-i="info"></button></div></div></header>
+<section id="transferHome" class="wrap" aria-label="Text transfer">
+<div class="transfer-card"><div class="transfer-icon" aria-hidden="true">↗</div><h2>Send text</h2><p>Share non-sensitive text across devices with a temporary six-digit code.</p><button id="homeSend" class="primary transfer-action" data-i="transfer">Send from clipboard</button></div>
+<div class="transfer-or" aria-hidden="true">OR</div>
+<div class="transfer-card"><div class="transfer-icon" aria-hidden="true">↓</div><h2>Receive text</h2><p>Enter the sender’s six-digit code to retrieve the text.</p><button id="homeReceive" class="transfer-action" data-i="file">Get text</button></div>
+</section>
 <main class="wrap"><aside><div><h1>Template library</h1>
 <div class="search" data-i="search"><input id="q" type="search" autocomplete="off" aria-label="Search procedures and template text" placeholder="Search procedures, e.g. FFMT"></div>
 <div class="flex"><select id="filter" aria-label="Filter by section"><option value="">All sections</option></select><button id="fav" aria-label="Favourites only" title="Favourites only" aria-pressed="false" data-i="star"></button></div>
@@ -373,6 +386,8 @@ function panel(send){
  $('sent').hidden=true;$('sendPanel').hidden=!send;$('takePanel').hidden=send;
 }
 $('clip').onclick=()=>{panel(true);$('quick').showModal()};
+$('homeSend').onclick=async()=>{panel(true);$('quick').showModal();try{const t=await navigator.clipboard.readText();if(t.trim()){$('payload').value=t;toast('Clipboard text loaded')}}catch{}$('payload').focus()};
+$('homeReceive').onclick=()=>{panel(false);$('quick').showModal();$('code').focus()};
 $('quick').onclose=()=>{version++;clearInterval(interval);wipe();emptyReceived();$('code').value='';$('digits').textContent='';$('send').disabled=$('take').disabled=false};
 $('takeTab').onclick=$('goTake').onclick=()=>{panel(false);if($('received').hidden)$('code').focus()};
 $('sendTab').onclick=()=>panel(true);
