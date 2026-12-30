@@ -57,6 +57,50 @@ main{display:flex;height:calc(100dvh - 66px);min-height:325px;padding:0}aside,ar
 @media(max-width:740px){.name{gap:6px}.hospital{font-size:10px;letter-spacing:.4px;padding:2px 5px}}
 @media(max-width:370px){header .wrap{padding:0 9px;gap:3px}#clip{padding:8px;gap:5px}#info{padding:6px}.logo{width:30px;height:32px;border-radius:9px}.brand{gap:5px}.name{gap:4px}.brand strong{font-size:18px}}
 @media(max-width:335px){#clip svg{display:none}}
+#head{padding:14px 25px 12px}
+#title{font-size:clamp(21px,2vw,26px)}
+.tools{margin-top:13px;gap:7px}.tools button{padding:8px 12px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 0}
+.switch{display:flex;background:#edf3f3;border-radius:9px;padding:3px;gap:2px}
+.switch button{color:#4b666b;background:transparent;border:1px solid transparent;padding:6px 13px;font-weight:550}
+.switch [aria-pressed=true]{color:#005f58;background:white;border-color:#d9e6e4;box-shadow:0 1px 3px #1b584411}
+#reading{padding:0 25px 20px;scroll-behavior:auto}
+#formView{white-space:normal}
+#formView .block{padding:16px 0 13px;border-bottom:1px solid var(--line)}
+.block h3,#notePreview h3{font-size:13px;letter-spacing:.6px;margin:0 0 9px;text-transform:uppercase}
+.optRow{display:grid;grid-template-columns:132px 1fr;gap:8px;align-items:baseline;padding:4px 0}
+.question{font-weight:600;color:#2d4a52;font-size:14px;line-height:1.3}
+.plus{color:#687e83;font-weight:400;font-size:11px;white-space:nowrap}
+.picks{display:flex;gap:6px;flex-wrap:wrap}
+.pick{white-space:normal;padding:8px 13px;border-radius:9px;min-height:38px;font-size:14px;line-height:1.2;font-weight:500;min-width:43px;border-color:#cbdcda}
+.pick[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.pick:active{transform:scale(.98)}
+.extra summary{color:var(--teal);text-align:left;font-size:13px;font-weight:600;cursor:pointer;list-style:none;display:inline-block;padding:6px 0 1px}
+summary::-webkit-details-marker{display:none}
+.extra textarea{margin:6px 0 0;font-size:16px;line-height:1.35;resize:vertical}
+#notePreview{margin:16px 0 5px;background:#f4faf8;border:1px solid #cfe3df;border-radius:12px;padding:16px 18px}
+#generated{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;margin:10px 0 0;line-height:1.54}
+#state{font-size:13px;color:#006860;display:inline-block}
+#state.warn{color:#865100;background:#fff1cd;padding:3px 8px;border-radius:5px}
+#manualFlag{color:#964030;line-height:1.4;padding:14px 0 0;font-size:14px}
+#reset{color:#a3362a}
+#jump{padding:6px 4px;color:#006b63}
+#copy:disabled{cursor:default;opacity:.58}
+footer{padding:10px 24px;line-height:1.35}
+#editor{min-height:120px}
+#intro{padding:12px 0 0;color:#5a7175;font-size:13px}
+#formView .mini{font-size:13px;padding:7px 9px;margin-top:9px}
+@media(max-width:1040px){.optRow{grid-template-columns:109px 1fr}.pick{padding:8px 10px}.plus{display:none}#head{padding:12px 17px}#reading{padding:0 17px 18px}}
+@media(max-width:740px){
+#head{padding:8px 15px 10px}#reading{padding:0 15px 20px}#head>#back{float:left;margin:0 8px 0 0}#category{margin:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;flex:1}#head>.bar{gap:2px}#bookmark{padding:4px}#title{font-size:20px;margin-top:6px;clear:both}
+.toolbar{margin-top:11px}.switch button{font-size:13px;padding:6px 10px}
+.tools{gap:5px;margin-top:9px}.tools button{padding:8px 10px;font-size:13px}
+#jump{font-size:13px}#intro{font-size:12px;padding-top:9px}
+.optRow{display:flex;align-items:flex-start;flex-direction:column;padding:5px 0;gap:6px}
+.picks{gap:5px}.pick{padding:9px 11px;font-size:14px;min-height:40px}.question{font-size:13px}.plus{display:inline}#formView .block{padding:14px 0 12px}.block h3{margin-bottom:4px}footer{font-size:11px;padding:8px 14px}#editor{padding:15px}
+}
+@media(max-width:355px){.tools button{padding:8px}.switch button{padding:6px 7px}#jump{font-size:12px}}
+@media(max-height:560px){#editor{min-height:400px}}
 </style></head>
 <body>
 <header><div class="wrap bar"><div class="brand"><div class="logo" data-i="logo"></div><div><div class="name"><strong>Plastop</strong><span class="hospital">NHSL</span></div><small>Plastic Operative</small></div></div>
@@ -69,16 +113,22 @@ main{display:flex;height:calc(100dvh - 66px);min-height:325px;padding:0}aside,ar
 <article><div id="head">
 <button id="back" class="plain" data-i="back">Library</button>
 <div class="bar"><span id="category"></span><button id="bookmark" class="icon" data-i="star" aria-label="Save favourite"></button></div>
-<h2 id="title"></h2><div class="tools">
+<h2 id="title"></h2>
+<div class="toolbar"><div class="switch"><button id="builder">Quick fill</button><button id="original">Full template</button></div><button id="jump" class="plain">View note ↓</button></div><div class="tools">
 <button class="primary" data-i="copy" id="copy">Copy note</button><button data-i="edit" id="edit">Edit</button>
-<button id="reset" class="plain" hidden>Revert</button>
+<button id="reset" class="plain" hidden>Reset</button>
 <label title="Add the blank patient header and sign-off"><input type="checkbox" id="full">Header &amp; sign-off</label>
 </div></div>
-<div id="reading" tabindex="0"></div><textarea id="editor" hidden autocomplete="off" spellcheck="false" aria-label="Edit generic draft"></textarea>
-<footer data-i="info">Template only. Verify all details and complete patient fields in the approved record.</footer></article></main>
+<div id="reading" tabindex="0"><div id="formView">
+<div id="intro">Tap what applies. Tap again to undo. Only your selections appear in the draft.</div>
+<div id="manualFlag" hidden>You edited this draft. <button id="undo" class="plain">Return to choices</button></div>
+<div id="options"></div>
+<section id="notePreview"><h3>📄 Your draft</h3><span id="state"></span><div id="generated" aria-live="polite"></div><button class="mini" id="toTop">↑ Back to top</button></section>
+</div><div id="origView" hidden></div></div><textarea id="editor" hidden autocomplete="off" spellcheck="false" aria-label="Edit generic draft"></textarea>
+<footer data-i="info">Draft only. Verify every detail. Keep patient identifiers in the approved record.</footer></article></main>
 <dialog id="help"><div class="bar"><h2>Using Plastop</h2><button class="icon" data-close aria-label="Close" data-i="x"></button></div>
 <h3>Find a procedure</h3><p>Search titles, numbers or note text. Filter by section or star a template for quick access. Only favourite IDs are saved in this browser when available.</p>
-<h3>Prepare a draft</h3><p>Edit the generic wording here. Use “Copy note” to paste into the approved record, then fill each bracket, remove unused lines and verify the actual procedure and plan. Edits last until you switch notes or close the page.</p>
+<h3>Prepare a draft</h3><p>Quick fill starts blank. Tap choices and add any other details. Review the draft below, use Edit for final changes, then copy it. The Full template tab is a separate, editable reference with placeholders. Reset clears both drafts. Complete all missing fields in the approved record.</p>
 <h3>Keep patient details out</h3><p>Never enter patient names, BHT numbers, identifying details or clinical photographs here. Shared PCs can retain clipboard history. QuickClip is a separate tool for non-sensitive content only.</p></dialog>
 <dialog id="quick"><div class="bar"><h2>QuickClip</h2><button class="icon" data-close aria-label="Close" data-i="x"></button></div>
 <p id="mode"></p><p>Non-sensitive material only. Anyone with the code can collect it once within 5 minutes. Keep patient data and clinical images out.</p>
@@ -141,42 +191,196 @@ $('bookmark').onclick=()=>{
  try{localStorage.setItem('plastop.favourites.v1',JSON.stringify([...fav]))}catch{toast('Favourites are available for this tab only')}
  bookmark();list();
 };
-const dirty=()=>$('editor').value!==current.body;
+const specs={"01.01":["Mechanism:Crush,Cut,Avulsion;Matrix:Sterile,Germinal,Both;Fracture:No fracture,Tuft,Shaft,Base,Uncertain","Nail plate:Removed,Lifted,Preserved;*Steps:Irrigated,Explored,Debrided;Nail bed suture:6-0 Monocryl,5-0 Monocryl,6-0 Vicryl,7-0 Vicryl,6-0 Prolene,5-0 Prolene;Technique:Interrupted,Continuous"],"01.02":["Mechanism:Crush,Cut,Avulsion;Matrix:Sterile,Germinal,Both;Fracture:Tuft,Shaft,Base","Nail plate:Removed,Lifted,Preserved;*Steps:Irrigated,Explored,Debrided;Nail bed suture:6-0 Monocryl,5-0 Monocryl,6-0 Vicryl,7-0 Vicryl,6-0 Prolene,5-0 Prolene;Technique:Interrupted,Continuous"],"01.03":["Indication:Nail remnant,Deformity","Plate removal:Partial,Complete;Matrix:Excised,Ablated"],"01.04":["Exposure:Bone,Tendon,Soft tissue","Flap:Volar V-Y,Lateral V-Y;Inset:Primary,With graft"],"01.05":["Nerve:Radial digital,Ulnar digital,Both;Injury:Partial,Complete","Repair:Direct,Graft;Coaptation:Epineurial,Group fascicular"],"01.06":["Artery:Radial digital,Ulnar digital,Both","Arterial repair:Direct,Vein graft;Flow:Present,Compromised,Absent"],"01.07":["Level:Tip,DIP joint,Middle phalanx,PIP joint,Proximal phalanx;Mechanism:Sharp,Crush,Avulsion","Fixation:K-wire,Plate,Screw;*Repairs:Flexor,Extensor,Artery,Vein,Nerve"],"01.08":["Reason:Trauma,Nonviable tissue,Painful stump","*Steps:Bone shortened,Nerve ends managed,Flap advanced"],"01.09":["Mechanism:Glass,Knife,Crush;*Structures injured:Skin,Tendon,Nerve,Vessel,Bone","*Steps:Explored,Irrigated,Debrided,Foreign body removed"],"01.10":["Space:Pulp,Paronychia,Thenar,Midpalmar,Web;Pus:Present,Absent","*Steps:Incision,Drainage,Loculi opened,Irrigation;Culture:Pus,Tissue,Both"],"01.11":["Sheath fluid:Clear,Turbid,Purulent","Approach:Limited,Open;*Steps:Washout,Debridement,Culture taken"],"01.12":["Mechanism:Cut,Crush,Avulsion","*Steps:Explored,Irrigated,Debrided,Foreign body removed"],"02.01":["*Tendon:FDP,FDS;Injury:Partial,Complete","Core repair:Adelaide,Modified Kessler,Cruciate;Strands:2,4,6,8;Peripheral repair:Continuous,Interrupted"],"02.02":["*Tendon:FDP,FDS,FPL;Zone:I,III,IV,V,T1,T2,T3","Repair:Direct,Reinsertion,Graft;Core repair:Adelaide,Modified Kessler,Cruciate"],"02.03":["Level:Distal,Middle,Proximal","*Repaired:FDS,FDP,FPL,FCU,FCR,Median nerve,Ulnar nerve,Ulnar artery,Radial artery"],"02.04":["*Tendon:EDC,EIP,EDM,Central slip,Terminal tendon;Zone:I,II,III,IV,V,VI,VII,VIII","Repair:Direct,Reinsertion,Graft;Technique:Figure of eight,Running,Modified Kessler"],"02.05":["Mechanism:Laceration,Rupture;Zone:T1,T2,T3,T4,T5","Repair:Direct,Reinsertion,Graft"],"02.06":["Cause:Traumatic,Attritional","Junction:Pulvertaft weave,Side to side;Excursion:Free,Limited"],"02.07":["*Tendon:FDP,FDS,FPL,EDC,EPL","Donor thigh:Right,Left;Junction:Pulvertaft weave,Side to side"],"02.08":["Palsy:High radial,Low radial","*Transfers:PT to ECRB,FCR to EDC,FCU to EDC,PL to EPL;Junction:Pulvertaft weave,Side to side"],"02.09":["*Tendon:FDS,FDP,FPL","*Release:Adhesions,Scar,Pulley venting;Glide:Free,Restricted"],"02.10":["Cause:Trauma,Prior fixation","Metalwork:Removed,Retained,Partly removed;Excursion:Free,Restricted"],"02.11":["Finding:Thickened A1 pulley,Tendon nodule","Release:Open,Percutaneous;Triggering after release:Absent,Present"],"02.12":["*Finding:Thickened sheath,Separate EPB compartment,Multiple APL slips","*Released:First dorsal compartment,EPB subcompartment"],"02.13":["*Finding:Scarring,Tendon loss,Pulley deficiency","Rod:Silicone;*Pulley reconstruction:A2,A4"],"02.14":["Bed:Supple,Scarred","Graft:Palmaris longus,Plantaris,FDS;*Steps:Rod removed,Graft passed,Tension checked"],"03.01":["Bone:Proximal phalanx,Middle phalanx,Distal phalanx;Pattern:Transverse,Oblique,Spiral,Comminuted","Plate:Straight,T-plate,Y-plate;*Checks:Rotation,Alignment,Joint clearance"],"03.02":["Ray:First,Second,Third,Fourth,Fifth;Level:Base,Shaft,Neck,Head","Fixation:Plate and screws,Lag screws,K-wires;*Checks:Rotation,Alignment,Joint clearance"],"03.03":["Bone:Proximal phalanx,Middle phalanx,Distal phalanx,Metacarpal","Reduction:Closed,Open;Wire ends:Buried,Exposed;Wires:1,2,3,4"],"03.04":["Joint:PIP,DIP;Pattern:Fracture-dislocation,Pilon","*Steps:Traction pins placed,Elastic traction applied,Reduction checked"],"03.05":["Union:Complete,Partial,Uncertain","*Steps:Frame removed,Pin sites cleaned,Motion assessed"],"03.06":["Wire ends:Buried,Exposed","Wires removed:1,2,3,4;Removal:Complete,Partial"],"03.07":["Bone:Phalanx,Metacarpal","*Steps:Plate removed,Tenolysis,Joint mobilisation,Capsular release"],"03.08":["Bone:Phalanx,Metacarpal","Crest:Right,Left;Graft:Cancellous,Corticocancellous;Fixation:Plate,K-wires,Screws"],"03.09":["Reason:Pain,Prominence,Infection","*Removed:Plate,Screws,Wire;Removal:Complete,Partial"],"04.01":["Nerve:Ulnar,Median,Radial;Continuity:Intact,Partial,Disrupted","Neurolysis:External,Internal,Both"],"04.02":["Nerve:Median,Ulnar,Both;Injury:Partial,Complete","Technique:Epineurial,Group fascicular;Nerve suture:7-0 Prolene,8-0 nylon,9-0 nylon"],"04.03":["Access:Previous flap margin,Flap and graft margin,Previous scar;Gap:5 cm,8 cm,10 cm,12 cm","Sural donor:Right leg,Left leg,Both legs;Cables:2,3,4,5;Cable length:5 cm,8 cm,10 cm,12 cm;Nerve suture:7-0 Prolene,8-0 nylon,9-0 nylon"],"04.04":["Nerve:Median,Ulnar,Radial,Digital","Sural donor:Right leg,Left leg,Both legs;Cables:1,2,3,4,5;Nerve suture:7-0 Prolene,8-0 nylon,9-0 nylon"],"04.05":["Recipient:Upper limb,Lower limb,Face","Donor:Right leg,Left leg,Both legs;Harvest:Open,Skip incisions,Endoscopic"],"04.06":["Finding:Tight transverse ligament,Flattened median nerve,Synovitis","Approach:Open,Mini-open,Endoscopic;*Steps:Ligament divided,Release checked"],"04.07":["Zone:1,2,3","*Released:Canal roof,Deep branch,Superficial branch"],"04.08":["Nerve:Stable,Subluxing,Scarred","Disposition:In situ,Subcutaneous transposition,Submuscular transposition"],"04.09":["Type:End neuroma,In continuity","*Steps:Neurolysis,Excision,Relocation,Graft,Direct repair"],"04.10":["Nerve:Median,Ulnar,Musculocutaneous","*Steps:Stimulation,Motor branches mapped,Selected branches divided"],"04.11":["Donor:Intercostal,Spinal accessory,Contralateral C7","Graft:Sural,Medial antebrachial cutaneous;*Steps:Coapted,Distal end marked,Banked"],"04.12":["Continuity:Intact,Disrupted","*Steps:Flap elevated,Flap debulked,Neurolysis,Direct repair,Cable graft"],"05.01":["*Roots:C5,C6,C7,C8,T1","Approach:Supraclavicular,Infraclavicular,Combined;*Steps:Stimulation,Neurolysis,Grafting,Nerve transfer"],"05.02":["Target:Suprascapular nerve","Approach:Anterior,Posterior;Repair:Direct,Graft"],"05.03":["Triceps branch:Long head,Lateral head,Medial head","Recipient:Anterior division,Deltoid branch;Repair:Direct,Graft"],"05.04":["*Donor:Ulnar fascicle,Median fascicle","*Target:Biceps branch,Brachialis branch;Transfer:Single,Double"],"05.05":["*Deficit:Shoulder abduction,External rotation,Elbow flexion","*Transfers:Accessory to suprascapular,Triceps to axillary,Oberlin"],"05.06":["Target:Elbow flexion","Gracilis donor:Right thigh,Left thigh;Distal attachment:Pulvertaft weave,Direct repair;Artery:End-to-side,End-to-end;Veins:1,2,3"],"05.07":["Facial palsy:Partial,Complete","Donor:Right sural,Left sural;Distal end:Banked,Coapted"],"06.01":["Web:First,Second,Third,Fourth;Type:Simple,Complex;Extent:Partial,Complete","Flap:Dorsal web flap,Local flap;Graft donor:Right groin,Left groin"],"06.02":["Type:Preaxial,Postaxial,Central","*Steps:Excision,Collateral repair,Tendon balancing,Osteotomy,K-wire fixation"],"06.03":["*Site involved:Palm,Thumb,Index,Middle,Ring,Little,Web","*Cover:FTSG,STSG,MatriDerm,Local flap;Donor:Right groin,Left groin,Thigh"],"06.04":["Cause:Burn,Trauma,Previous surgery","Design:Single Z,Multiple Z,Four-flap Z"],"06.05":["*Joint:MCP,PIP,DIP,IP","*Release:Skin,Tendon,Capsule,Collateral ligament"],"07.01":["Cause:Trauma,Burn,Dehiscence,Infection","*Debrided:Skin,Fat,Fascia,Muscle,Bone;*Samples:Deep tissue,Pus,Bone"],"07.02":["Site:Central,Lateral,Multiple","*Steps:Alternate sutures removed,Debridement,Deep culture,Partial closure;Packing:Plus Moist,Gauze,Both"],"07.03":["Bed:Granulation,Muscle,Fascia","Donor:Right thigh,Left thigh;Graft:Sheet,Fenestrated,Meshed;Fixation:Clips,Sutures,Tie-over"],"07.04":["Site:Dorsum of hand,Palm,Dorsum of foot,Sole","Donor:Right thigh,Left thigh;Graft:Sheet,Meshed;Fixation:Clips,Sutures"],"07.05":["Cause:Trauma,Excision,Release","Donor:Right groin,Left groin,Postauricular;*Fixation:Sutures,Quilting,Bolster"],"07.06":["Cause:Trauma,Staged cover","Hypothenar donor:Right,Left;*Fixation:Sutures,Tie-over"],"07.07":["*Exposure:Bone,Tendon,Soft tissue","Product:MatriDerm;Cover:Immediate graft,Staged cover"],"07.08":["Session:Initial application,Change","Interface:Foam,Gauze;Mode:Continuous,Intermittent;Seal:Intact,Leak"],"07.09":["Cause:Trauma,Excision,Scar release","Donor:Right thigh,Left thigh;Graft:Sheet,Fenestrated,Meshed"],"07.10":["Site:Leg,Ankle,Foot","*Steps:Excision,Histology,Culture,STSG,Flap cover"],"08.01":["Level:Upper third,Middle third,Lower third","*Samples:Swab,Deep tissue;Donor closure:Primary,STSG;Graft donor:Right thigh,Left thigh"],"08.02":["Cause:Trauma,Excision,Release","Flap:Advancement,Rotation,Transposition;Donor closure:Primary,STSG,FTSG"],"08.03":["*Exposure:Bone,Tendon,Hardware","Rotation:Clockwise,Anticlockwise;Donor closure:Primary,STSG"],"08.04":["Thumb surface:Volar,Dorsal,Tip","Flap transfer:Tunnel,Open bridge;Donor closure:STSG,FTSG"],"08.05":["Recipient:Thumb,Index,Middle,Ring,Little","Donor digit:Index,Middle,Ring,Little;Flap:Conventional,Reverse;Donor cover:FTSG,STSG"],"08.06":["Site:Palm,Dorsum,Digit","Groin donor:Right,Left;Donor closure:Primary,STSG"],"08.07":["Stage:First,Second,Revision","*Steps:Bilateral flap elevation,Inset,Tubing,Division"],"08.08":["Flap:Groin,Cross-finger,Abdominal","*Steps:Division,Tubing,Final inset,Debulking"],"08.09":["Flap:Pedicled,Free","*Steps:Direct excision,Liposuction,Nerve exploration,Neurolysis"],"08.10":["Site:Cheek,Scalp,Upper limb,Lower limb","ALT donor:Right thigh,Left thigh;Artery:End-to-side,End-to-end;Veins:1,2,3"],"08.11":["*Finding:Haematoma,Kink,Arterial thrombus,Venous thrombus","*Steps:Clot evacuation,Pedicle release,Arterial revision,Venous revision,Vein graft"],"08.12":["Site:Leg,Foot,Ankle","ALT donor:Right thigh,Left thigh;*Reconstruction:Fascia lata graft,Tendon transfer,Direct tendon repair"],"09.01":["Pattern:Hypertrophy,Asymmetry","Design:Wise,Vertical;Pedicle:Superior,Superomedial,Inferior"],"09.02":["Indication:Hypomastia,Asymmetry,Reconstruction","Pocket:Subglandular,Subpectoral,Dual plane;Incision:Inframammary,Periareolar"],"09.03":["Ptosis:Grade I,Grade II,Grade III","Pattern:Periareolar,Vertical,Wise"],"09.04":["Component:Glandular,Fatty,Mixed","*Steps:Liposuction,Gland excision,Skin excision;Specimen:Sent for histology"],"09.05":["Site:Breast,Chest,Axillary tail","Technique:Tumescent,Power-assisted,Conventional"],"09.06":["Quadrant:Upper outer,Upper inner,Lower outer,Lower inner,Central","Incision:Periareolar,Radial,Inframammary;Specimen:Sent for histology"],"09.07":["Finding:Rupture,Contracture,Malposition","*Steps:Explantation,Exchange,Capsulotomy,Partial capsulectomy,Total capsulectomy"],"09.08":["*Finding:Skin excess,Diastasis,Hernia","*Steps:Rectus plication,Skin excision,Umbilical inset,Liposuction;Drains:None,One,Two"],"09.09":["*Area:Upper abdomen,Lower abdomen,Right flank,Left flank","Technique:Tumescent,Power-assisted,Conventional"],"09.10":["*Area:Arm,Forearm,Thigh,Leg","*Steps:Liposuction,Direct excision,Skin reduction"],"09.11":["Target:Face,Breast,Scar","*Donor:Abdomen,Flank,Thigh;Processing:Decantation,Filtration,Centrifugation"],"09.12":["Port:Integrated,Remote","*Steps:Port accessed,Saline added,Saline withdrawn,Skin assessed"],"10.01":["*Suture involved:Metopic,Coronal,Sagittal,Lambdoid","*Steps:Craniotomy,Remodelling,Advancement,Fixation"],"10.02":["Presentation:Primary,Revision","*Steps:Septoplasty,Osteotomies,Tip refinement,Cartilage graft"],"10.03":["Presentation:Primary,Revision","*Steps:Hump reduction,Septoplasty,Osteotomies,Tip refinement"],"10.04":["Stage:Initial,Revision","Framework:Costal cartilage,Implant;Donor chest:Right,Left"],"10.05":["Stage:Elevation,Revision","Cover:Temporoparietal fascia,Local fascia;Graft:STSG,FTSG"],"10.06":["Cause:Trauma,Bite,Excision","*Steps:Debridement,Postauricular flap,Cartilage graft,Inset"],"10.07":["Site:Upper lip,Lower lip,Cheek","Flap:Advancement,Rotation,Transposition"],"10.08":["Extent:Localised,Diffuse","Excision:Partial,Complete;Cover:Primary,Graft,Flap"],"10.09":["*Finding:Scar,Vermilion notch,Asymmetry","*Steps:Scar excision,Muscle repair,Z-plasty,Vermilion realignment"],"11.01":["Plane:Cutaneous,Subcutaneous","Incision:Elliptical,Linear;Specimen:Sent for histology"],"11.02":["Lesion:Pigmented,Ulcerated,Nodular","Biopsy:Punch,Incisional;Specimen:Sent for histology"],"11.03":["Plane:Subcutaneous,Subfascial,Intramuscular","Excision:En bloc,Piecemeal;Specimen:Sent for histology"],"11.04":["Cyst:Intact,Ruptured,Inflamed","*Steps:Punctum excised,Capsule excised,Washout,Sent for histology"],"11.05":["Site:Cheek,Forehead,Chin,Brow","Incision:Skin crease,Elliptical,Linear;Specimen:Sent for histology"],"11.06":["Site:Dorsal wrist,Volar wrist,Digit","Origin:Joint capsule,Tendon sheath;*Steps:Sac excised,Stalk excised,Sent for histology"],"11.07":["*Scar:Wide,Tethered,Symptomatic,Hypertrophic","*Steps:Excision,Release,Z-plasty,Local flap"],"11.08":["Presentation:Primary,Recurrent","Excision:Intralesional,Extralesional;Specimen:Sent for histology"],"11.09":["Lesion:Keloid,Hypertrophic scar","Session:First,Repeat;Technique:Intralesional injection"],"11.10":["Site:Face,Scalp,Trunk,Upper limb,Lower limb","Cover:Direct closure,STSG,FTSG,Local flap;*Specimen:Oriented,Sent for histology"],"11.11":["Indication:Spasticity,Facial asymmetry,Hyperhidrosis","Guidance:Anatomical,Ultrasound,EMG"],"12.01":["Cause:Traumatic,Neurological,Contracture","Technique:Step-cut,Z-lengthening,Percutaneous;Repair:Polyester,Prolene,PDS"],"12.02":["*Tendon:EHL,EDL,Tibialis anterior","Donor thigh:Right,Left;Junction:Pulvertaft weave,Side to side"],"12.03":["Site:Leg,Ankle,Foot;*Exposure:Bone,Implant,Tendon","Flap:ALT,Gracilis,Latissimus dorsi;Artery:End-to-side,End-to-end"],"12.04":["Site:Tibia,Fibula,Both","*Steps:Spur excision,Bone contouring,Soft tissue revision"],"12.05":["Level:Upper arm,Forearm,Thigh,Leg","*Steps:Nerve identified,Motor branch stimulated,Coaptation"],"12.06":["Cause:Trauma,Excision,Scar release","*Cover:Local flap,Groin flap,FTSG,STSG"],"12.07":["Indication:Trauma,Reconstruction,Revision","*Components:Exploration,Debridement,Excision,Repair,Graft,Flap"]};
+const emojis=['','✋','🧵','🦴','🧠','💪','🖐️','🩹','🧩','🩺','👂','🔬','🛠️'];
+const labels=['Procedure','Findings','Operative steps','Closure & dressing','Postoperative plan'];
+function makeGroups(n,answers={}){
+ const id=n.id,cat=Number(id.slice(0,2)),nail=['01.01','01.02'].includes(id),g=[];
+ const add=(s,key,name,items,multi=false)=>g.push({s,key,name,items:items.split(','),multi});
+ const addSet=(s,str)=>str.split(';').forEach(v=>{let [label,values]=v.split(':'),name=label.replace(/^\*/,'');add(s,name,name,values,label[0]==='*')});
+ if(/\[[^\]]*side[^\]]*\]/i.test(n.body.split('\n\n')[1]))add(0,'side',id==='05.06'?'Recipient side':'Side',/side\(s\)|Bilateral\/side/i.test(n.body.split('\n\n')[1])?'Right,Left,Bilateral':'Right,Left');
+ if((cat<=3&&/digit|\[ray\]/i.test(n.body.split('\n\n')[1])&&id!=='03.02')||['07.06','06.03'].includes(id))add(0,'digit','Digit','Thumb,Index,Middle,Ring,Little',/digit\(s\)/.test(n.body)||id==='06.03');
+ add(0,'an','Anaesthesia',cat<=3||id==='07.06'?'LA,Digital block,Regional,GA':cat===12||id==='08.01'||id==='07.10'?'LA,Regional,Spinal,GA':'LA,Regional,GA');
+ const [find,steps]=specs[id];addSet(1,find);addSet(2,steps);
+ if(nail){
+  const p=answers['Nail plate'],f=answers.Fracture;
+  if(p==='Removed')add(2,'replace','After removal','Replaced,Not replaced,Substitute used');
+  if(p==='Lifted')add(2,'replaceLift','After lifting','Repositioned,Removed');
+  if(['Tuft','Shaft','Base'].includes(f)||id==='01.02'){
+   add(2,'fix','Fracture care',id==='01.02'?'K-wire,Other fixation':'Splint alone,K-wire,Other fixation,No fixation');
+   if(answers.fix==='K-wire'){add(2,'wires','K-wires','1,2,3');add(2,'joint',answers.digit==='Thumb'?'IP joint':answers.digit?'DIP joint':'Joint','Crossed,Spared')}
+  }
+  add(2,'mag','Magnification','Loupes,Microscope,Unaided');
+ }
+ if(cat===2&&['02.01','02.02','02.04','02.05'].includes(id))add(2,'core','Suture','3-0 polyester,4-0 polyester,4-0 Prolene,5-0 Prolene');
+ if([4,5].includes(cat)||['01.05','01.06','01.07','08.10','08.11','08.12','12.03'].includes(id))add(2,'mag','Magnification','Loupes,Microscope,Unaided');
+ if(['04.03','04.04','04.05','05.06','07.05','07.06','08.04','08.05','08.10','08.12','12.02','12.03'].includes(id))add(3,'donor','Donor closure','Primary,STSG,FTSG,3-0 Monocryl,3-0 Quill');
+ if(['11.09','11.11','09.12'].includes(id))add(3,'dress','Dressing','Adhesive dressing,Gauze,None');else{
+  add(3,'haem','Haemostasis','Pressure,Bipolar,Diathermy,Ligation',true);
+  add(3,'skin','Skin closure',nail?'5-0 Prolene,6-0 Prolene,5-0 Monocryl,Not required':'3-0 Prolene,4-0 Prolene,5-0 Prolene,6-0 Prolene,3-0 Monocryl,4-0 Monocryl,Clips,Left open');
+  add(3,'dress','Dressing',nail?'Non-adherent,Paraffin gauze,Sterile gauze':'Sterile gauze,Paraffin gauze,Non-adherent,Tie-over,Plus Moist',true);
+  if(cat<=6||['07.04','07.06','12.01','12.02'].includes(id))add(3,'splint','Support',nail?'Finger splint,POP slab,None':'POP slab,Thermoplastic splint,Buddy strap,Sling,None');
+ }
+ const hand=cat<=4||['06.01','06.02','06.03','07.06','08.04','08.05','08.06','11.06'].includes(id);
+ add(4,'plan','Plan',(hand?'Hand elevation,Neurovascular checks,':'')+([8].includes(cat)||['05.06','12.03'].includes(id)?'Flap monitoring,':'')+'Analgesia,Keep dressing dry,Dressing review'+(cat===2||cat===3?',Hand therapy':'')+(cat===3?',Repeat X-ray':'')+((cat===11&&!['11.09','11.11'].includes(id))?',Trace histology':''),true);
+ add(4,'review','Review','Day 1,Day 3,Day 5,Day 7,Day 10,Day 14');
+ return g
+}
+function noteText(n,answers,extra){
+ const lines=[[],[],[],[],[]],a=answers,nail=['01.01','01.02'].includes(n.id);
+ const fmt=v=>Array.isArray(v)?v.join(', '):v;
+ const sentence=x=>x.trim()+(/[.!?]$/.test(x.trim())?'':'.');
+ const digit=fmt(a.digit);
+ const site=[a.side,digit?digit.toLowerCase()+(digit==='Thumb'?'':Array.isArray(a.digit)&&a.digit.length>1?' fingers':' finger'):''].filter(Boolean).join(' ');
+ if(site)lines[0].push((n.id==='05.06'?'Recipient side: ':'Site: ')+site+'.');
+ const phrases={
+ 'Nail plate':v=>'Nail plate '+v.toLowerCase(),
+ 'Nail bed suture':v=>'Nail bed repaired with '+v,
+ 'Matrix':v=>(v==='Both'?'Sterile and germinal matrices involved':v+' matrix involved'),
+ 'Fracture':v=>v==='No fracture'?'No fracture identified':v==='Uncertain'?'Fracture status uncertain':'Distal phalanx fracture ('+v.toLowerCase()+')',
+ 'replace':v=>v==='Substitute used'?'Nail substitute used':'Nail plate '+v.toLowerCase(),
+ 'replaceLift':v=>'Nail plate '+v.toLowerCase(),
+ 'Technique':v=>v+' sutures',
+ 'Steps':v=>'Wound '+v.toLowerCase(),
+ 'review':v=>'Review on '+v.toLowerCase()
+ };
+ for(const g of makeGroups(n,a)){
+  if(['side','digit'].includes(g.key))continue;
+  const v=fmt(a[g.key]);if(!v)continue;
+  const phrase=(nail||g.key==='review')&&Object.hasOwn(phrases,g.key)?phrases[g.key](v):g.key==='plan'?v:g.name+': '+v;
+  lines[g.s].push(sentence(phrase));
+ }
+ for(let i=0;i<5;i++)if(extra[i]?.trim())lines[i].push(extra[i].trim());
+ const heads=['PROCEDURE','OPERATIVE FINDINGS','OPERATIVE STEPS','CLOSURE AND DRESSING','POSTOPERATIVE PLAN'];
+ const missing=lines.map((v,i)=>v.length?null:labels[i]).filter(Boolean);
+ if(!extra[0]?.trim())for(const g of makeGroups(n,a))if(['side','digit'].includes(g.key)&&!answers[g.key]&&lines[0].length)missing.unshift(g.name);
+ return {missing,text:lines.map((v,i)=>i===0||v.length?heads[i]+'\n'+(i===0?n.title+(v.length?'\n':''):'')+v.join(i===4?'\n':' '):'').filter(Boolean).join('\n\n')}
+}
+let answers={},extra={},mode='builder',custom=null,templateDraft=current.body;
+const selectedCount=()=>Object.keys(answers).length+Object.values(extra).filter(v=>v.trim()).length;
+const dirty=()=>selectedCount()||custom!==null||templateDraft!==current.body;
+const isForm=()=>mode==='builder';
+const autoNote=()=>noteText(current,answers,extra);
+const quickText=()=>custom??autoNote().text;
+function clearDraft(){answers={};extra={};custom=null;templateDraft=current.body;editing=false;$('full').checked=false}
 function choose(n){
- if(n!==current && dirty()&&!confirm('Discard changes to the current draft?'))return;
- if(n!==current){current=n;$('editor').value=n.body;editing=false}
+ if(n!==current&&dirty()&&!confirm('Discard this draft and open '+n.title+'?'))return;
+ if(n!==current){current=n;clearDraft();$('options').replaceChildren();mode='builder'}
  document.body.classList.add('detail');render();list();window.scrollTo(0,0);
 }
 $('back').onclick=()=>document.body.classList.remove('detail');
 const assembled=(body)=>$('full').checked?[header,body,footer].join('\n\n'):body;
+function el(tag,cls,txt){const b=document.createElement(tag);b.className=cls;if(txt!==undefined)b.textContent=txt;return b}
+function renderControls(){
+ const root=$('options'),groups=makeGroups(current,answers);
+ const existing=new Set(groups.map(x=>x.key));
+ for(const k of Object.keys(answers))if(!existing.has(k))delete answers[k];
+ const opened=[...root.querySelectorAll('details[open]')].map(x=>x.dataset.idx);
+ root.replaceChildren();
+ for(let s=0;s<5;s++){
+  const box=el('section','block'),heading=el('div','bar');
+  const h=el('h3','',[(emojis[Number(current.id.slice(0,2))]||'📋'),'🔎','🛠️','🩹','📋'][s]+'  '+labels[s]);
+  heading.append(h);box.append(heading);
+  for(const g of groups.filter(x=>x.s===s)){
+   const row=el('div','optRow'),buttons=el('div','picks'),lab=el('div','question',g.name);
+   row.setAttribute('role','group');row.setAttribute('aria-label',g.name);
+   if(g.multi)lab.append(el('span','plus',' · multiple'));
+   row.append(lab,buttons);box.append(row);
+   for(const v of g.items){
+    const b=el('button','pick',v);
+    b.dataset.k=g.key;b.setAttribute('aria-pressed',g.multi?(answers[g.key]||[]).includes(v):answers[g.key]===v);
+    b.onclick=()=>{
+     if(!discardCustom())return;
+     const old=answers[g.key];
+     if(g.multi){
+      const chosen=new Set(old||[]);chosen.has(v)?chosen.delete(v):chosen.add(v);
+      if(!chosen.size)delete answers[g.key];else answers[g.key]=g.items.filter(x=>chosen.has(x));
+     }else if(old===v)delete answers[g.key];else answers[g.key]=v;
+     if(g.key==='digit')delete answers.joint;
+     if(g.key==='Fracture'&&current.id==='01.01'){delete answers.fix;delete answers.wires;delete answers.joint}
+     if(g.key==='fix'){delete answers.wires;delete answers.joint}
+     if(g.key==='Nail plate'){delete answers.replace;delete answers.replaceLift}
+     const y=$('reading').scrollTop;
+     renderControls();updateLive();$('reading').scrollTop=y;
+     [...root.querySelectorAll('.pick')].find(x=>x.dataset.k===g.key&&x.textContent===v)?.focus({preventScroll:true});
+    };
+    buttons.append(b)
+   }
+  }
+  const details=el('details','extra'),open=el('summary','',extra[s]? 'Edit details':'+ Add details');
+  details.dataset.idx=String(s);details.open=!!extra[s]||opened.includes(String(s));
+  const field=el('textarea','');field.setAttribute('aria-label',labels[s]+' details');
+  field.placeholder=['Other site, indication or anaesthesia','Describe the findings','Other steps, technique or implant details','Other closure or dressing details','Other orders or review timing'][s];field.rows=2;field.autocomplete='off';field.spellcheck=false;
+  field.value=extra[s]||'';
+  field.oninput=()=>{if(!discardCustom()){field.value=extra[s]||'';return}extra[s]=field.value;updateLive()};
+  details.append(open,field);box.append(details);root.append(box)
+ }
+}
+function discardCustom(){
+ if(custom!==null&&custom!==autoNote().text&&!confirm('Changing choices will replace your manual edits with a new draft. Continue?'))return false;
+ custom=null;return true
+}
+function updateLive(){
+ const result=autoNote(),count=selectedCount(),txt=quickText();
+ $('generated').textContent=txt;
+ $('state').textContent=custom!==null?'Manually edited':!count?'Tap to start':result.missing.length?'No entries yet · '+result.missing.join(', '):'Review before copying';
+ $('state').classList.toggle('warn',custom===null&&!!result.missing.length);
+ $('reset').hidden=!dirty()&&!editing;
+ $('copy').disabled=isForm()&&((!count&&custom===null)||!txt.trim());
+ $('copy').title=$('copy').disabled?'Select details or edit the note first':'Copy the visible draft';
+ $('editor').hidden=!editing;
+ $('edit').innerHTML=icon('edit')+(editing?'Done':'Edit');
+ $('undo').hidden=custom===null;
+}
 function render(){
  $('title').textContent=current.title;$('category').textContent=current.id+'   /   '+current.category;bookmark();
- const r=$('reading');r.hidden=editing;$('editor').hidden=!editing;$('reset').hidden=!dirty()&&!editing;
- $('edit').innerHTML=icon('edit')+(editing?'Preview':'Edit');r.replaceChildren();
- const lines=$('editor').value.split('\n');
- if(lines[0]===current.body.split('\n')[0])lines.shift();
- for(const block of assembled(lines.join('\n').trim()).split(/\n{2,}/)){
-  const parts=block.split('\n');
-  if(/^[A-Z -]+$/.test(parts[0])){const h=document.createElement('h3');h.textContent=parts.shift();r.append(h)}
-  const p=document.createElement('p');
-  for(const v of parts.join('\n').split(/(\[[^\]\n]*\])/g)){
-   if(v.startsWith('[')){const m=document.createElement('mark');m.textContent=v;p.append(m)}else p.append(v)
+ for(const key of ['builder','original'])$(key).setAttribute('aria-pressed',key===mode);
+ $('full').parentElement.hidden=isForm();
+ $('formView').hidden=!isForm();$('origView').hidden=isForm();$('reading').hidden=editing;
+ const r=$('reading');r.scrollTop=0;
+ $('jump').hidden=!isForm()||editing;
+ if(isForm()){
+  renderControls();updateLive();
+ }else{
+  const view=$('origView');view.replaceChildren();
+  for(const block of assembled(templateDraft).split(/\n{2,}/)){
+   const parts=block.split('\n');
+   if(/^[A-Z -]+$/.test(parts[0]))view.append(el('h3','',parts.shift()));
+   const p=el('p','');
+   for(const v of parts.join('\n').split(/(\[[^\]\n]*\])/g)){
+    if(v.startsWith('['))p.append(el('mark','',v));else p.append(v)
+   }
+   view.append(p)
   }
-  r.append(p)
+  updateLive();$('copy').disabled=!templateDraft.trim();
  }
- r.scrollTop=0;
+ $('editor').value=isForm()?quickText():templateDraft;
+ $('editor').readOnly=false;$('options').hidden=custom!==null;
+ $('manualFlag').hidden=custom===null;
 }
-$('editor').value=current.body;render();list();
+for(const id of ['builder','original'])$(id).onclick=()=>{mode=id;editing=false;render()};
+$('undo').onclick=()=>{if(discardCustom())render()};
 $('edit').onclick=()=>{editing=!editing;render();if(editing)$('editor').focus()};
-$('reset').onclick=()=>{if(!dirty()||confirm('Restore the original wording?')){$('editor').value=current.body;editing=false;render()}};
-$('full').onchange=()=>{if(editing&&$('full').checked)toast('Blank header and sign-off added on preview and copy');else render()};
+$('editor').oninput=()=>{
+ if(isForm())custom=$('editor').value;else templateDraft=$('editor').value;
+ $('copy').disabled=!$('editor').value.trim();
+};
+$('reset').onclick=()=>{if(!dirty()||confirm('Clear your choices and edits for this procedure?')){clearDraft();$('options').replaceChildren();render()}};
+$('jump').onclick=()=>{$('notePreview').scrollIntoView({block:'start'})};
+$('full').onchange=()=>{if(editing&&$('full').checked)toast('Header and sign-off added on preview and copy');else render()};
+$('copy').onclick=()=>{
+ const value=isForm()?quickText():assembled(templateDraft);
+ if(isForm()&&custom===null&&autoNote().missing.length&&!confirm('No entries for '+autoNote().missing.join(', ')+'. Copy only the selected details as a draft?'))return;
+ copy(value)
+};
+render();list();
 async function copy(t){
  if(!t.trim()){toast('Nothing to copy');return}
  try{await navigator.clipboard.writeText(t);if($('quick').open)$('error').textContent='Text copied.';else toast('Copied to clipboard')}
  catch{const a=$('manual').querySelector('textarea');a.value=t;$('manual').showModal();a.focus();a.select()}
 }
 $('manual').onclose=()=>$('manual').querySelector('textarea').value='';
-$('copy').onclick=()=>copy(assembled($('editor').value));
+$('toTop').onclick=()=>{$('reading').scrollTop=0;window.scrollTo(0,0)};
 let sample=null,interval,version=0;
 const local=!API;
 $('mode').textContent=local?'Demo • Same tab only. Connect the Cloudflare relay on desktop to transfer between devices.':'Cross-device transfer • The relay can read clips. Use only for non-sensitive content.';
