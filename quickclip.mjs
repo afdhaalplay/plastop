@@ -54,7 +54,7 @@ export default {
       return new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"frame-ancestors 'none'; base-uri 'none'; object-src 'none'"}});
     }
     const origin=req.headers.get('Origin');
-    if(!origin || (origin!==url.origin && origin!=='https://afdhaalplay.github.io') || !origin.startsWith('https://')) return new Response(null,{status:403});
+    if(!origin || (origin!==url.origin && origin!=='https://afdhaalplay.github.io' && origin!=='https://op.zumafi.com') || !origin.startsWith('https://')) return new Response(null,{status:403});
     const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS',
       'Access-Control-Allow-Headers':'Content-Type','Cache-Control':'no-store','Vary':'Origin',
       'X-Content-Type-Options':'nosniff'};
