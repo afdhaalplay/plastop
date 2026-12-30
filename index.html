@@ -197,64 +197,35 @@ const labels=['Procedure','Findings','Operative steps','Closure & dressing','Pos
 function makeGroups(n,answers={}){
  const id=n.id,cat=Number(id.slice(0,2)),nail=['01.01','01.02'].includes(id),g=[];
  const add=(s,key,name,items,multi=false)=>g.push({s,key,name,items:items.split(','),multi});
- const addSet=(s,str)=>str.split(';').forEach(v=>{let [label,values]=v.split(':'),name=label.replace(/^\*/,'');add(s,name,name,values,label[0]==='*')});
+ const majorLabels=new Set(['Mechanism','Matrix','Fracture','Nail plate','Finding','Steps','Level','Site','Cause','Reason','Indication','Area','Exposure','Cover','Tendon','Bone','Pattern','Zone','Injury','Nerve','Artery','Space','Pus','Sheath fluid','Access','Gap','Recipient','Donor','Target','Stage','Presentation','Extent','Lesion','Cyst','Port','Components','Deficit','Structures injured','Repaired','Fixation','Flap','Graft','Joint','Type']);
+ const addSet=(s,str)=>str.split(';').forEach(v=>{let [label,values]=v.split(':'),name=label.replace(/^\*/,'');if(label[0]==='*'||majorLabels.has(name))add(s,name,name,values,label[0]==='*')});
  if(/\[[^\]]*side[^\]]*\]/i.test(n.body.split('\n\n')[1]))add(0,'side',id==='05.06'?'Recipient side':'Side',/side\(s\)|Bilateral\/side/i.test(n.body.split('\n\n')[1])?'Right,Left,Bilateral':'Right,Left');
  if((cat<=3&&/digit|\[ray\]/i.test(n.body.split('\n\n')[1])&&id!=='03.02')||['07.06','06.03'].includes(id))add(0,'digit','Digit','Thumb,Index,Middle,Ring,Little',/digit\(s\)/.test(n.body)||id==='06.03');
  add(0,'an','Anaesthesia',cat<=3||id==='07.06'?'LA,Digital block,Regional,GA':cat===12||id==='08.01'||id==='07.10'?'LA,Regional,Spinal,GA':'LA,Regional,GA');
  const [find,steps]=specs[id];addSet(1,find);addSet(2,steps);
  if(nail){
   const p=answers['Nail plate'],f=answers.Fracture;
-  if(p==='Removed')add(2,'replace','After removal','Replaced,Not replaced,Substitute used');
-  if(p==='Lifted')add(2,'replaceLift','After lifting','Repositioned,Removed');
   if(['Tuft','Shaft','Base'].includes(f)||id==='01.02'){
    add(2,'fix','Fracture care',id==='01.02'?'K-wire,Other fixation':'Splint alone,K-wire,Other fixation,No fixation');
    if(answers.fix==='K-wire'){add(2,'wires','K-wires','1,2,3');add(2,'joint',answers.digit==='Thumb'?'IP joint':answers.digit?'DIP joint':'Joint','Crossed,Spared')}
   }
-  add(2,'mag','Magnification','Loupes,Microscope,Unaided');
  }
- if(cat===2&&['02.01','02.02','02.04','02.05'].includes(id))add(2,'core','Suture','3-0 polyester,4-0 polyester,4-0 Prolene,5-0 Prolene');
- if([4,5].includes(cat)||['01.05','01.06','01.07','08.10','08.11','08.12','12.03'].includes(id))add(2,'mag','Magnification','Loupes,Microscope,Unaided');
- if(['04.03','04.04','04.05','05.06','07.05','07.06','08.04','08.05','08.10','08.12','12.02','12.03'].includes(id))add(3,'donor','Donor closure','Primary,STSG,FTSG,3-0 Monocryl,3-0 Quill');
- if(['11.09','11.11','09.12'].includes(id))add(3,'dress','Dressing','Adhesive dressing,Gauze,None');else{
-  add(3,'haem','Haemostasis','Pressure,Bipolar,Diathermy,Ligation',true);
-  add(3,'skin','Skin closure',nail?'5-0 Prolene,6-0 Prolene,5-0 Monocryl,Not required':'3-0 Prolene,4-0 Prolene,5-0 Prolene,6-0 Prolene,3-0 Monocryl,4-0 Monocryl,Clips,Left open');
-  add(3,'dress','Dressing',nail?'Non-adherent,Paraffin gauze,Sterile gauze':'Sterile gauze,Paraffin gauze,Non-adherent,Tie-over,Plus Moist',true);
-  if(cat<=6||['07.04','07.06','12.01','12.02'].includes(id))add(3,'splint','Support',nail?'Finger splint,POP slab,None':'POP slab,Thermoplastic splint,Buddy strap,Sling,None');
- }
- const hand=cat<=4||['06.01','06.02','06.03','07.06','08.04','08.05','08.06','11.06'].includes(id);
- add(4,'plan','Plan',(hand?'Hand elevation,Neurovascular checks,':'')+([8].includes(cat)||['05.06','12.03'].includes(id)?'Flap monitoring,':'')+'Analgesia,Keep dressing dry,Dressing review'+(cat===2||cat===3?',Hand therapy':'')+(cat===3?',Repeat X-ray':'')+((cat===11&&!['11.09','11.11'].includes(id))?',Trace histology':''),true);
- add(4,'review','Review','Day 1,Day 3,Day 5,Day 7,Day 10,Day 14');
  return g
 }
 function noteText(n,answers,extra){
- const lines=[[],[],[],[],[]],a=answers,nail=['01.01','01.02'].includes(n.id);
- const fmt=v=>Array.isArray(v)?v.join(', '):v;
- const sentence=x=>x.trim()+(/[.!?]$/.test(x.trim())?'':'.');
- const digit=fmt(a.digit);
- const site=[a.side,digit?digit.toLowerCase()+(digit==='Thumb'?'':Array.isArray(a.digit)&&a.digit.length>1?' fingers':' finger'):''].filter(Boolean).join(' ');
- if(site)lines[0].push((n.id==='05.06'?'Recipient side: ':'Site: ')+site+'.');
- const phrases={
- 'Nail plate':v=>'Nail plate '+v.toLowerCase(),
- 'Nail bed suture':v=>'Nail bed repaired with '+v,
- 'Matrix':v=>(v==='Both'?'Sterile and germinal matrices involved':v+' matrix involved'),
- 'Fracture':v=>v==='No fracture'?'No fracture identified':v==='Uncertain'?'Fracture status uncertain':'Distal phalanx fracture ('+v.toLowerCase()+')',
- 'replace':v=>v==='Substitute used'?'Nail substitute used':'Nail plate '+v.toLowerCase(),
- 'replaceLift':v=>'Nail plate '+v.toLowerCase(),
- 'Technique':v=>v+' sutures',
- 'Steps':v=>'Wound '+v.toLowerCase(),
- 'review':v=>'Review on '+v.toLowerCase()
- };
- for(const g of makeGroups(n,a)){
-  if(['side','digit'].includes(g.key))continue;
-  const v=fmt(a[g.key]);if(!v)continue;
-  const phrase=(nail||g.key==='review')&&Object.hasOwn(phrases,g.key)?phrases[g.key](v):g.key==='plan'?v:g.name+': '+v;
-  lines[g.s].push(sentence(phrase));
- }
- for(let i=0;i<5;i++)if(extra[i]?.trim())lines[i].push(extra[i].trim());
- const heads=['PROCEDURE','OPERATIVE FINDINGS','OPERATIVE STEPS','CLOSURE AND DRESSING','POSTOPERATIVE PLAN'];
- const missing=lines.map((v,i)=>v.length?null:labels[i]).filter(Boolean);
- if(!extra[0]?.trim())for(const g of makeGroups(n,a))if(['side','digit'].includes(g.key)&&!answers[g.key]&&lines[0].length)missing.unshift(g.name);
- return {missing,text:lines.map((v,i)=>i===0||v.length?heads[i]+'\n'+(i===0?n.title+(v.length?'\n':''):'')+v.join(i===4?'\n':' '):'').filter(Boolean).join('\n\n')}
+ const fmt=v=>Array.isArray(v)?v.join('; '):v||'';
+ const side=fmt(answers.side),digit=fmt(answers.digit).toLowerCase(),an=fmt(answers.an);
+ let text=n.body;
+ if(side){text=text.replace(/\[Bilateral\/side\]/g,side).replace(/\[Side\]/g,side).replace(/\[side\]/g,side.toLowerCase())}
+ if(digit)text=text.replace(/\[digit\(s\)\]/gi,digit).replace(/\[digit\]/gi,digit);
+ if(an)text=text.replace(/\nOPERATIVE FINDINGS\n/,'\nANAESTHESIA\n'+an+'.\n\nOPERATIVE FINDINGS\n');
+ const groups=makeGroups(n,answers);
+ const selected=(s,skip=[])=>groups.filter(g=>g.s===s&&!skip.includes(g.key)&&answers[g.key]).map(g=>fmt(answers[g.key])).filter(Boolean).join('; ');
+ const insert=(heading,label,value)=>{if(!value)return;const marker='\n'+heading+'\n';text=text.replace(marker,marker+label+': '+value+'.\n')};
+ insert('OPERATIVE FINDINGS','Selected findings',selected(1,['side','digit','an']));
+ insert('PROCEDURE','Selected operative options',selected(2,['side','digit','an']));
+ for(let i=0;i<5;i++)if(extra[i]?.trim())insert(['INDICATION','OPERATIVE FINDINGS','PROCEDURE','CLOSURE AND DRESSING','POSTOPERATIVE PLAN'][i],'Additional details',extra[i].trim());
+ return {missing:[],text};
 }
 let answers={},extra={},mode='builder',custom=null,templateDraft=current.body;
 const selectedCount=()=>Object.keys(answers).length+Object.values(extra).filter(v=>v.trim()).length;
