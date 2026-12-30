@@ -8,8 +8,8 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["OneClip"] }],
   "ratelimits": [
-    { "name": "SEND", "namespace_id": "710110", "simple": { "limit": 6, "period": 60 } },
-    { "name": "TAKE", "namespace_id": "710111", "simple": { "limit": 10, "period": 60 } }
+    { "name": "SEND", "namespace_id": "710110", "simple": { "limit": 30, "period": 60 } },
+    { "name": "TAKE", "namespace_id": "710111", "simple": { "limit": 30, "period": 60 } }
   ],
   "observability": { "enabled": false }
 }
